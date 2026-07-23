@@ -1,0 +1,25 @@
+{
+  "name": "mercatus",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Mercatus AI talent marketplace monorepo",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev:api": "pnpm --filter @mercatus/api run start:dev",
+    "dev:web": "pnpm --filter @mercatus/web run dev",
+    "build": "pnpm --filter @mercatus/database run generate && pnpm -r run build",
+    "db:generate": "pnpm --filter @mercatus/database run generate",
+    "db:migrate": "pnpm --filter @mercatus/database run migrate:dev",
+    "db:migrate:deploy": "pnpm --filter @mercatus/database run migrate:deploy",
+    "db:studio": "pnpm --filter @mercatus/database run studio",
+    "lint": "pnpm -r run lint"
+  },
+  "engines": {
+    "node": ">=20.0.0",
+    "pnpm": ">=9.0.0"
+  },
+  "packageManager": "pnpm@9.12.0"
+}
