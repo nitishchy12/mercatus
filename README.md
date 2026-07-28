@@ -13,7 +13,7 @@ Three roles: Worker, Recruiter, Admin.
 Actively being built in daily checkpoints. Currently done:
 
 - [x] Repo scaffold, Docker Compose, Prisma schema
-- [ ] Auth (signup/login/JWT)
+- [x] Auth (signup/login/JWT)
 - [ ] Profiles
 - [ ] Jobs
 - [ ] Applications
