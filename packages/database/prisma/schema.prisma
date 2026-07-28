@@ -59,10 +59,25 @@ model User {
   profile          Profile?
   jobsPosted       Job[]         @relation("RecruiterJobs")
   applications     Application[] @relation("WorkerApplications")
+  refreshTokens    RefreshToken[]
 
   @@index([role])
   @@index([deletedAt])
   @@map("users")
+}
+
+model RefreshToken {
+  id        String    @id @default(cuid())
+  userId    String
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  tokenHash String
+  expiresAt DateTime
+  createdAt DateTime  @default(now())
+  revokedAt DateTime?
+
+  @@index([userId])
+  @@index([expiresAt])
+  @@map("refresh_tokens")
 }
 
 model Profile {
