@@ -39,3 +39,4 @@ coverage/
 # misc
 *.tsbuildinfo
 .turbo/
+dynamo-*
