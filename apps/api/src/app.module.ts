@@ -8,6 +8,9 @@ import { PrismaModule } from "./common/prisma/prisma.module";
 import { AppController } from "./app.controller";
 import { AppService } from "./app.service";
 import { AuthModule } from "./auth/auth.module";
+import { ProfilesModule } from "./profiles/profiles.module";
+import { JobsModule } from "./jobs/jobs.module";
+import { ApplicationsModule } from "./applications/applications.module";
 
 @Module({
   imports: [
@@ -22,6 +25,10 @@ import { AuthModule } from "./auth/auth.module";
     LoggerModule.forRoot({
       pinoHttp: {
         level: process.env.NODE_ENV === "production" ? "info" : "debug",
+        redact: {
+          paths: ["req.headers.authorization", "req.headers.cookie", "res.headers.set-cookie"],
+          censor: "[REDACTED]",
+        },
         transport:
           process.env.NODE_ENV === "production"
             ? undefined
@@ -36,6 +43,9 @@ import { AuthModule } from "./auth/auth.module";
     ]),
     PrismaModule,
     AuthModule,
+    ProfilesModule,
+    JobsModule,
+    ApplicationsModule,
   ],
   controllers: [AppController],
   providers: [AppService],

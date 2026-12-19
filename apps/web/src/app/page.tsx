@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Button } from "@/components/ui/button";
 
 export default function HomePage() {
@@ -14,9 +15,11 @@ export default function HomePage() {
         build profiles, and manage applications end to end.
       </p>
       <div className="flex gap-3">
-        <Button size="lg">Get started</Button>
-        <Button size="lg" variant="outline">
-          Browse jobs
+        <Button size="lg" asChild>
+          <Link href="/signup">Get started</Link>
+        </Button>
+        <Button size="lg" variant="outline" asChild>
+          <Link href="/jobs">Browse jobs</Link>
         </Button>
       </div>
     </main>

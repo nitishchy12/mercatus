@@ -4,6 +4,7 @@ import { ConfigService } from "@nestjs/config";
 import { SwaggerModule, DocumentBuilder } from "@nestjs/swagger";
 import { Logger } from "nestjs-pino";
 import helmet from "helmet";
+import { NextFunction, Request, Response } from "express";
 import { AppModule } from "./app.module";
 
 async function bootstrap() {
@@ -13,7 +14,12 @@ async function bootstrap() {
 
   const config = app.get(ConfigService);
 
+  app.getHttpAdapter().getInstance().set("etag", false);
   app.use(helmet());
+  app.use("/auth", (_request: Request, response: Response, next: NextFunction) => {
+    response.setHeader("Cache-Control", "no-store");
+    next();
+  });
   app.enableCors({
     origin: config.get<string>("corsOrigin"),
     credentials: true,

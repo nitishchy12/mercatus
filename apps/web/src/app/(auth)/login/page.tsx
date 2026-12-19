@@ -44,7 +44,7 @@ export default function LoginPage() {
         {error && <p className="text-sm text-destructive">{error}</p>}
         <Button className="w-full" type="submit" disabled={isSubmitting}>{isSubmitting ? "Signing in…" : "Sign in"}</Button>
       </form>
-      <p className="mt-6 text-sm text-muted-foreground">Need an account? <Link className="text-foreground underline" href="/signup">Sign up</Link></p>
+      <p className="mt-6 text-sm text-muted-foreground">Need an account? <Link className="text-primary underline underline-offset-4 hover:text-primary/80" href="/signup">Sign up</Link></p>
     </main>
   );
 }

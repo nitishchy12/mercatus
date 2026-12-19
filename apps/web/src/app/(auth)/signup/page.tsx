@@ -55,7 +55,7 @@ export default function SignupPage() {
         {error && <p className="text-sm text-destructive">{error}</p>}
         <Button className="w-full" type="submit" disabled={isSubmitting}>{isSubmitting ? "Creating account…" : "Create account"}</Button>
       </form>
-      <p className="mt-6 text-sm text-muted-foreground">Already have an account? <Link className="text-foreground underline" href="/login">Sign in</Link></p>
+      <p className="mt-6 text-sm text-muted-foreground">Already have an account? <Link className="text-primary underline underline-offset-4 hover:text-primary/80" href="/login">Sign in</Link></p>
     </main>
   );
 }
